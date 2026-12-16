@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sem Tabu, Com Respeito</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1>Sem Tabu, Com Respeito</h1>
+<p>Saúde sexual, saúde mental e relacionamento saudável</p>
+</header>
+
+<nav>
+<a href="#inicio">Início</a>
+<a href="#solucoes">Soluções</a>
+<a href="#quiz">Quiz</a>
+</nav>
+
+<section id="inicio">
+<h2>Preconceito não protege. Informação sim.</h2>
+<p>Vergonha de perguntar faz muita gente acreditar em mito. Aqui a regra é: respeito, sem piada e sem julgamento.</p>
+<div class="card"><strong>Saúde mental também importa:</strong> ansiedade, tristeza constante, pressão dos outros e medo de julgamento merecem cuidado e conversa com um adulto de confiança.</div>
+</section>
+
+<section id="solucoes">
+<h2>Soluções na escola</h2>
+<div class="card">Caixa de perguntas anônimas respondida por profissional de saúde.</div>
+<div class="card">Campanha contra apelidos, vazamento de fotos e pressão em relacionamentos.</div>
+<div class="card">Aprender consentimento: não é não, dúvida também é não.</div>
+<div class="card">Dúvida pessoal de saúde: conversar com médico e adulto de confiança.</div>
+</section>
+
+<section id="mitos">
+  <h2>🔍 Mitos x Fatos</h2>
+  <p>Clica no mito pra revelar o fato:</p>
+
+  <div class="mito" onclick="mostrarFato('fato1')">Mito: Falar sobre saúde sexual incentiva alguém.</div>
+  <div class="fato" id="fato1">✅ Fato: Informação correta ajuda a se cuidar, reconhecer riscos e respeitar limites.</div>
+
+  <div class="mito" onclick="mostrarFato('fato2')">Mito: IST só acontece com certo tipo de pessoa.</div>
+  <div class="fato" id="fato2">✅ Fato: IST é causada por vírus, bactérias ou outros microrganismos. Preconceito não protege, informação sim.</div>
+
+  <div class="mito" onclick="mostrarFato('fato3')">Mito: Ciúme e controle são prova de amor.</div>
+  <div class="fato" id="fato3">✅ Fato: Amor saudável tem respeito e liberdade. Controle é sinal de alerta.</div>
+
+  <div class="mito" onclick="mostrarFato('fato4')">Mito: Pedir ajuda pra saúde mental é fraqueza.</div>
+  <div class="fato" id="fato4">✅ Fato: Pedir ajuda é cuidado. Saúde mental também é saúde.</div>
+</section>
+
+<section id="relacionamento">
+  <h2>💚 Relacionamento: sinal verde x sinal vermelho</h2>
+  <div class="colunas">
+    <div class="verde">
+      <h3>🟢 Sinal verde</h3>
+      <p>✔ Respeita o não</p>
+      <p>✔ Conversa sem gritar</p>
+      <p>✔ Respeita amizades e família</p>
+      <p>✔ Não pressiona</p>
+    </div>
+    <div class="vermelho">
+      <h3>🔴 Sinal vermelho</h3>
+      <p>✖ Controla celular e roupa</p>
+      <p>✖ Ameaça ou faz chantagem</p>
+      <p>✖ Pressiona a fazer algo</p>
+      <p>✖ Espalha ou pede foto íntima</p>
+    </div>
+  </div>
+</section>
+
+<section id="saude-mental">
+  <h2>🧠 Termômetro das emoções</h2>
+  <p>Como você tá se sentindo hoje? Clica:</p>
+  <button class="emocao" type="button" onclick="emocao('ansioso')">😰 Tô ansioso</button>
+  <button class="emocao" type="button" onclick="emocao('triste')">😢 Tô triste</button>
+  <button class="emocao" type="button" onclick="emocao('pressionado')">😖 Tô pressionado</button>
+  <button class="emocao" type="button" onclick="emocao('bem')">😊 Tô bem</button>
+  <div id="respostaEmocao"></div>
+</section>
+
+<section id="ajuda">
+  <h2>🆘 Onde buscar ajuda sem julgamento</h2>
+  <div class="ajuda"><strong>Adulto de confiança + médico:</strong> para dúvidas pessoais de saúde, sintomas ou escolhas.</div>
+  <div class="ajuda"><strong>CVV - 188:</strong> apoio emocional gratuito e sigiloso, 24 horas.</div>
+  <div class="ajuda"><strong>Disque 100:</strong> denúncia de abuso, violência e vazamento de fotos.</div>
+  <div class="ajuda"><strong>Na escola:</strong> caixa de perguntas anônimas respondida por profissional de saúde, sem expor ninguém.</div>
+</section>
+
+<section id="quiz">
+  <h2>🎮 Quiz: Você sabe se cuidar e respeitar?</h2>
+  <div id="progresso"><div id="barra"></div></div>
+  <p id="contador"></p>
+  <h3 id="pergunta" style="margin:15px 0"></h3>
+  <div id="opcoes"></div>
+  <div id="feedback"></div>
+  <button id="proxima" type="button" style="display:none">Próxima pergunta</button>
+  <button id="reiniciar" type="button" style="display:none">Jogar de novo</button>
+</section>
+
+<script>
+const perguntas = [
+  {p:"Alguém diz 'não' ou fica em dúvida. O que isso significa?", o:["É só insistir mais um pouco","É não. Tem que respeitar o limite","Depende se são namorados"], c:1, e:"Consentimento precisa ser livre e claro. Pressão não é consentimento."},
+  {p:"IST é causada por quê?", o:["Por um tipo de pessoa","Por vírus, bactérias ou outros microrganismos","Por falta de vergonha"], c:1, e:"Preconceito não explica IST. É uma questão de saúde e prevenção."},
+  {p:"Num relacionamento saudável, o que é sinal de alerta?", o:["Respeitar o tempo do outro","Controlar celular, roupa e amizades","Conversar quando discorda"], c:1, e:"Controle e ciúme excessivo não são prova de amor."},
+  {p:"Você está ansioso/triste por muitos dias. Melhor atitude?", o:["Guardar tudo sozinho","Contar para um adulto de confiança e buscar ajuda","Fingir que não é nada"], c:1, e:"Saúde mental é saúde. Pedir ajuda é cuidado."},
+  {p:"Recebeu uma foto íntima de alguém sem a pessoa querer espalhar. O que fazer?", o:["Repassar para os amigos","Apagar, não repassar e avisar um adulto de confiança","Guardar para mostrar depois"], c:1, e:"Vazar foto é violência e pode ser crime. Não repasse."},
+  {p:"Sobre prevenção, qual frase está certa?", o:["Método de barreira reduz risco de IST","Um método serve igual para todo mundo","Dúvida pessoal se resolve só na internet"], c:0, e:"Cada método tem função e limites. Dúvida pessoal é com médico e adulto de confiança."},
+  {p:"Amigo faz piada preconceituosa sobre alguém. Você pode:", o:["Rir junto","Não rir e apoiar quem foi alvo","Filmar e postar"], c:1, e:"Não participar da piada já quebra o preconceito."},
+  {p:"Pressão do grupo para fazer algo que você não quer. Isso é:", o:["Normal, tem que aceitar","Sinal para dizer não e buscar apoio","Prova de amizade"], c:1, e:"Você não precisa provar nada para grupo nenhum."}
+];
+
+let atual = 0;
+let pontos = 0;
+
+const elPergunta = document.getElementById("pergunta");
+const elOpcoes = document.getElementById("opcoes");
+const elFeedback = document.getElementById("feedback");
+const elContador = document.getElementById("contador");
+const elBarra = document.getElementById("barra");
+const btnProxima = document.getElementById("proxima");
+const btnReiniciar = document.getElementById("reiniciar");
+
+function mostrarPergunta() {
+  const q = perguntas[atual];
+  elContador.textContent = "Pergunta " + (atual + 1) + " de " + perguntas.length + " | Pontos: " + pontos;
+  elPergunta.textContent = q.p;
+  elBarra.style.width = (atual / perguntas.length * 100) + "%";
+  elFeedback.style.display = "none";
+  btnProxima.style.display = "none";
+  btnReiniciar.style.display = "none";
+  elOpcoes.innerHTML = "";
+
+  q.o.forEach(function(texto, i) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opcao";
+    btn.textContent = texto;
+    btn.addEventListener("click", function() { responder(i); });
+    elOpcoes.appendChild(btn);
+  });
+}
+
+function responder(i) {
+  const q = perguntas[atual];
+  elFeedback.style.display = "block";
+  if (i === q.c) {
+    pontos++;
+    elFeedback.style.background = "#d3f9d8";
+    elFeedback.textContent = "✅ Acertou! " + q.e;
+  } else {
+    elFeedback.style.background = "#ffe3e3";
+    elFeedback.textContent = "❌ Não foi dessa vez. " + q.e;
+  }
+  elOpcoes.innerHTML = "";
+  btnProxima.textContent = atual === perguntas.length - 1 ? "Ver resultado" : "Próxima pergunta";
+  btnProxima.style.display = "block";
+}
+
+btnProxima.addEventListener("click", function() {
+  atual++;
+  if (atual < perguntas.length) {
+    mostrarPergunta();
+  } else {
+    elBarra.style.width = "100%";
+    elContador.textContent = "Fim do quiz";
+    elPergunta.textContent = "Você fez " + pontos + " de " + perguntas.length + " pontos!";
+    elOpcoes.innerHTML = "<p>Se ficou alguma dúvida pessoal, converse com um médico e um adulto de confiança.</p>";
+    elFeedback.style.display = "none";
+    btnProxima.style.display = "none";
+    btnReiniciar.style.display = "block";
+  }
+});
+
+btnReiniciar.addEventListener("click", function() {
+  atual = 0;
+  pontos = 0;
+  mostrarPergunta();
+});
+
+mostrarPergunta();
+</script>
+<script>
+function mostrarFato(id){
+  const fato = document.getElementById(id);
+  fato.style.display = fato.style.display === "block" ? "none" : "block";
+}
+function emocao(tipo){
+  const caixa = document.getElementById("respostaEmocao");
+  const textos = {
+    ansioso: "Respira devagar, diminui a tela um pouco e conta pra um adulto de confiança como você tá. Se a ansiedade atrapalha sua rotina, buscar ajuda profissional é cuidado.",
+    triste: "Você não precisa guardar isso sozinho. Conversa com um adulto de confiança. Se o sofrimento for forte, liga CVV 188, é grátis e sigiloso.",
+    pressionado: "Você não precisa aceitar pressão de grupo nem de relacionamento. Dizer não é seu direito. Busca apoio de um adulto de confiança.",
+    bem: "Que bom! Continua cuidando de você e respeitando os limites dos outros também."
+  };
+  caixa.textContent = textos[tipo];
+  caixa.style.display = "block";
+}
+</script>
+</body>
+</html>
+

@@ -1,0 +1,198 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:#f6f3ff;
+  color:#2b2b3a;
+  line-height:1.6;
+}
+
+/* TOPO - diversidade */
+header{
+  background:linear-gradient(90deg,#7b2cbf,#ff5d8f,#ffb703,#06d6a0,#118ab2);
+  color:white;
+  text-align:center;
+  padding:55px 20px;
+}
+
+header h1{
+  font-size:42px;
+  margin-bottom:10px;
+  text-shadow:2px 2px 6px rgba(0,0,0,.25);
+}
+
+header p{
+  font-size:19px;
+  font-weight:bold;
+}
+
+/* MENU */
+nav{
+  background:#2b2b3a;
+  text-align:center;
+  padding:15px 10px;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:17px;
+  margin:0 14px;
+  padding:8px 14px;
+  border-radius:20px;
+}
+
+nav a:hover{
+  background:#7b2cbf;
+}
+
+/* SEÇÕES */
+section{
+  background:white;
+  max-width:900px;
+  margin:25px auto;
+  padding:30px;
+  border-radius:20px;
+  border-left:10px solid #7b2cbf;
+  box-shadow:0 6px 18px rgba(0,0,0,.10);
+}
+
+#solucoes{border-left-color:#06d6a0}
+#quiz{border-left-color:#ff5d8f}
+
+h2{
+  color:#5a189a;
+  font-size:28px;
+  margin-bottom:15px;
+}
+
+h3{
+  font-size:21px;
+  color:#2b2b3a;
+}
+
+p{
+  font-size:17px;
+  margin-bottom:12px;
+}
+
+/* CARDS DE SOLUÇÃO */
+.card{
+  background:#e0fbfc;
+  border:2px dashed #06d6a0;
+  padding:16px;
+  border-radius:14px;
+  margin:14px 0;
+  font-size:16px;
+}
+
+.card strong{color:#007f6b}
+
+/* QUIZ */
+#contador{
+  font-weight:bold;
+  color:#7b2cbf;
+}
+
+#progresso{
+  height:14px;
+  background:#e5e0ff;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:20px;
+}
+
+#barra{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#7b2cbf,#ff5d8f,#06d6a0);
+  transition:width .4s;
+}
+
+button{
+  background:#7b2cbf;
+  color:white;
+  border:none;
+  padding:15px 22px;
+  border-radius:30px;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+  width:100%;
+  margin:8px 0;
+  transition:.2s;
+}
+
+button:hover{
+  background:#ff5d8f;
+  transform:scale(1.02);
+}
+
+.opcao{
+  background:#eef0ff;
+  color:#2b2b3a;
+  text-align:left;
+  border:2px solid #d9d4ff;
+}
+
+.opcao:hover{
+  background:#ffb703;
+  color:#2b2b3a;
+}
+
+#feedback{
+  font-weight:bold;
+  font-size:16px;
+  margin:15px 0;
+  padding:16px;
+  border-radius:14px;
+  display:none;
+}
+
+#reiniciar{
+  background:#06d6a0;
+}
+
+#reiniciar:hover{
+  background:#118ab2;
+}
+
+/* RODAPÉ */
+footer{
+  background:#2b2b3a;
+  color:white;
+  text-align:center;
+  padding:28px 20px;
+  margin-top:35px;
+}
+
+/* CELULAR */
+@media(max-width:600px){
+  header h1{font-size:32px}
+  header p{font-size:16px}
+  nav a{margin:0 4px;font-size:15px;padding:7px 9px}
+  section{margin:16px;padding:22px}
+  h2{font-size:24px}
+  button{font-size:16px}
+}
+/* NOVAS SEÇÕES */
+.mito{background:#fff3cd;border:2px solid #ffb703;padding:18px;border-radius:14px;margin:12px 0;cursor:pointer;font-weight:bold}
+.mito:hover{background:#ffe69c}
+.fato{display:none;background:#d3f9d8;border:2px solid #06d6a0;padding:18px;border-radius:14px;margin:-6px 0 14px}
+.colunas{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.verde{background:#d3f9d8;border-radius:14px;padding:18px}
+.vermelho{background:#ffe3e3;border-radius:14px;padding:18px}
+.verde h3{color:#087f5b}.vermelho h3{color:#c92a2a}
+.emocao{background:#eef0ff;color:#2b2b3a;border:2px solid #d9d4ff}
+.emocao:hover{background:#ffb703;color:#2b2b3a}
+#respostaEmocao{display:none;background:#e0fbfc;border:2px dashed #06d6a0;padding:16px;border-radius:14px;margin-top:14px;font-weight:bold}
+.ajuda{background:#f3e8ff;border-left:8px solid #7b2cbf;padding:16px;border-radius:12px;margin:12px 0}
+@media(max-width:600px){.colunas{grid-template-columns:1fr}}
