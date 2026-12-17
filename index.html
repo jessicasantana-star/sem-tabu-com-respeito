@@ -89,97 +89,113 @@
 </section>
 
 <section id="quiz">
-  <h2>🎮 Quiz: Você sabe se cuidar e respeitar?</h2>
+  <h2>🎮 Quiz: tire sua dúvida brincando</h2>
+  <p>Escolhe um tema pra começar:</p>
+  <button type="button" onclick="iniciarQuiz('saude')">💚 Saúde e Respeito</button>
+  <button type="button" onclick="iniciarQuiz('relacionamento')">💬 Relacionamento</button>
+
   <div id="progresso"><div id="barra"></div></div>
   <p id="contador"></p>
   <h3 id="pergunta" style="margin:15px 0"></h3>
   <div id="opcoes"></div>
   <div id="feedback"></div>
   <button id="proxima" type="button" style="display:none">Próxima pergunta</button>
-  <button id="reiniciar" type="button" style="display:none">Jogar de novo</button>
+  <button id="reiniciar" type="button" style="display:none">Escolher outro tema</button>
 </section>
 
 <script>
-const perguntas = [
-  {p:"Alguém diz 'não' ou fica em dúvida. O que isso significa?", o:["É só insistir mais um pouco","É não. Tem que respeitar o limite","Depende se são namorados"], c:1, e:"Consentimento precisa ser livre e claro. Pressão não é consentimento."},
-  {p:"IST é causada por quê?", o:["Por um tipo de pessoa","Por vírus, bactérias ou outros microrganismos","Por falta de vergonha"], c:1, e:"Preconceito não explica IST. É uma questão de saúde e prevenção."},
-  {p:"Num relacionamento saudável, o que é sinal de alerta?", o:["Respeitar o tempo do outro","Controlar celular, roupa e amizades","Conversar quando discorda"], c:1, e:"Controle e ciúme excessivo não são prova de amor."},
-  {p:"Você está ansioso/triste por muitos dias. Melhor atitude?", o:["Guardar tudo sozinho","Contar para um adulto de confiança e buscar ajuda","Fingir que não é nada"], c:1, e:"Saúde mental é saúde. Pedir ajuda é cuidado."},
-  {p:"Recebeu uma foto íntima de alguém sem a pessoa querer espalhar. O que fazer?", o:["Repassar para os amigos","Apagar, não repassar e avisar um adulto de confiança","Guardar para mostrar depois"], c:1, e:"Vazar foto é violência e pode ser crime. Não repasse."},
-  {p:"Sobre prevenção, qual frase está certa?", o:["Método de barreira reduz risco de IST","Um método serve igual para todo mundo","Dúvida pessoal se resolve só na internet"], c:0, e:"Cada método tem função e limites. Dúvida pessoal é com médico e adulto de confiança."},
-  {p:"Amigo faz piada preconceituosa sobre alguém. Você pode:", o:["Rir junto","Não rir e apoiar quem foi alvo","Filmar e postar"], c:1, e:"Não participar da piada já quebra o preconceito."},
-  {p:"Pressão do grupo para fazer algo que você não quer. Isso é:", o:["Normal, tem que aceitar","Sinal para dizer não e buscar apoio","Prova de amizade"], c:1, e:"Você não precisa provar nada para grupo nenhum."}
-];
+const trilhas = {
+  saude: [
+    {p:"Alguém diz 'não' ou fica em dúvida. O que isso significa?",o:["É só insistir mais um pouco","É não. Tem que respeitar o limite","Depende se são namorados"],c:1,e:"Consentimento precisa ser livre e claro. Pressão não é consentimento."},
+    {p:"IST é causada por quê?",o:["Por um tipo de pessoa","Por vírus, bactérias ou outros microrganismos","Por falta de vergonha"],c:1,e:"Preconceito não explica IST. É questão de saúde e prevenção."},
+    {p:"Você está ansioso ou triste por muitos dias. Melhor atitude?",o:["Guardar tudo sozinho","Contar para um adulto de confiança e buscar ajuda","Fingir que não é nada"],c:1,e:"Saúde mental é saúde. Pedir ajuda é cuidado."},
+    {p:"Recebeu uma foto íntima que a pessoa não queria espalhar. O que fazer?",o:["Repassar para os amigos","Apagar, não repassar e avisar um adulto de confiança","Guardar para mostrar depois"],c:1,e:"Vazar foto é violência e pode ser crime. Não repasse."},
+    {p:"Amigo faz piada preconceituosa sobre alguém. Você pode:",o:["Rir junto","Não rir e apoiar quem foi alvo","Filmar e postar"],c:1,e:"Não participar da piada já quebra o preconceito."},
+    {p:"Sobre prevenção, qual frase está certa?",o:["Método de barreira reduz risco de IST","Um método serve igual para todo mundo","Dúvida pessoal se resolve só na internet"],c:0,e:"Cada método tem função e limites. Dúvida pessoal é com médico e adulto de confiança."}
+  ],
+  relacionamento: [
+    {p:"A pessoa quer sua senha e lê suas conversas. Isso é:",o:["Prova de confiança","Controle, sinal vermelho","Normal em namoro"],c:1,e:"Confiança não é vigilância. Sua privacidade continua sendo sua."},
+    {p:"Ciúme de toda amizade sua significa:",o:["Que gosta muito de você","Sinal de alerta","Que você deve se afastar dos amigos"],c:1,e:"Gostar não é isolar. Relacionamento saudável respeita suas amizades."},
+    {p:"Vocês brigaram. Qual é a forma saudável de resolver?",o:["Gritar e xingar","Ignorar por dias pra punir","Conversar com calma e ouvir o outro"],c:2,e:"Discordar é normal. Desrespeitar não é."},
+    {p:"A pessoa pressiona você a mandar foto que você não quer. Você pode:",o:["Mandar pra não perder a pessoa","Dizer não e buscar apoio de um adulto de confiança","Mandar só uma vez"],c:1,e:"Quem respeita você aceita seu não. Pressão é sinal vermelho."},
+    {p:"Terminaram e a pessoa espalha boato sobre você. Isso é:",o:["Normal de término","Desrespeito, procure apoio e guarde provas","Sua culpa"],c:1,e:"Término não dá direito de humilhar ninguém."},
+    {p:"Você gosta de alguém que não gosta de você. O certo é:",o:["Insistir até a pessoa aceitar","Respeitar e seguir em frente","Falar mal da pessoa"],c:1,e:"Sentimento não se força. Respeitar o não também é maturidade."},
+    {p:"Amigo só te procura quando precisa e some quando você precisa. Isso é amizade saudável?",o:["Sim, amizade é assim","Não, amizade boa tem troca e respeito","Depende do humor dele"],c:1,e:"Amizade saudável é via de mão dupla."},
+    {p:"A pessoa pede pra guardar segredo de algo que te deixa mal ou com medo. Você deve:",o:["Guardar pra sempre","Contar para um adulto de confiança","Contar só pros amigos"],c:1,e:"Segredo que machuca ou assusta não deve ser guardado. Peça ajuda."}
+  ]
+};
 
+let perguntas = [];
 let atual = 0;
 let pontos = 0;
 
-const elPergunta = document.getElementById("pergunta");
-const elOpcoes = document.getElementById("opcoes");
-const elFeedback = document.getElementById("feedback");
-const elContador = document.getElementById("contador");
-const elBarra = document.getElementById("barra");
-const btnProxima = document.getElementById("proxima");
-const btnReiniciar = document.getElementById("reiniciar");
+const elPergunta=document.getElementById("pergunta");
+const elOpcoes=document.getElementById("opcoes");
+const elFeedback=document.getElementById("feedback");
+const elContador=document.getElementById("contador");
+const elBarra=document.getElementById("barra");
+const btnProxima=document.getElementById("proxima");
+const btnReiniciar=document.getElementById("reiniciar");
 
-function mostrarPergunta() {
-  const q = perguntas[atual];
-  elContador.textContent = "Pergunta " + (atual + 1) + " de " + perguntas.length + " | Pontos: " + pontos;
-  elPergunta.textContent = q.p;
-  elBarra.style.width = (atual / perguntas.length * 100) + "%";
-  elFeedback.style.display = "none";
-  btnProxima.style.display = "none";
-  btnReiniciar.style.display = "none";
-  elOpcoes.innerHTML = "";
-
-  q.o.forEach(function(texto, i) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "opcao";
-    btn.textContent = texto;
-    btn.addEventListener("click", function() { responder(i); });
-    elOpcoes.appendChild(btn);
-  });
-}
-
-function responder(i) {
-  const q = perguntas[atual];
-  elFeedback.style.display = "block";
-  if (i === q.c) {
-    pontos++;
-    elFeedback.style.background = "#d3f9d8";
-    elFeedback.textContent = "✅ Acertou! " + q.e;
-  } else {
-    elFeedback.style.background = "#ffe3e3";
-    elFeedback.textContent = "❌ Não foi dessa vez. " + q.e;
-  }
-  elOpcoes.innerHTML = "";
-  btnProxima.textContent = atual === perguntas.length - 1 ? "Ver resultado" : "Próxima pergunta";
-  btnProxima.style.display = "block";
-}
-
-btnProxima.addEventListener("click", function() {
-  atual++;
-  if (atual < perguntas.length) {
-    mostrarPergunta();
-  } else {
-    elBarra.style.width = "100%";
-    elContador.textContent = "Fim do quiz";
-    elPergunta.textContent = "Você fez " + pontos + " de " + perguntas.length + " pontos!";
-    elOpcoes.innerHTML = "<p>Se ficou alguma dúvida pessoal, converse com um médico e um adulto de confiança.</p>";
-    elFeedback.style.display = "none";
-    btnProxima.style.display = "none";
-    btnReiniciar.style.display = "block";
-  }
-});
-
-btnReiniciar.addEventListener("click", function() {
+function iniciarQuiz(tema){
+  perguntas = trilhas[tema];
   atual = 0;
   pontos = 0;
   mostrarPergunta();
+}
+function mostrarPergunta(){
+  const q=perguntas[atual];
+  elContador.textContent="Pergunta "+(atual+1)+" de "+perguntas.length+" | Pontos: "+pontos;
+  elPergunta.textContent=q.p;
+  elBarra.style.width=(atual/perguntas.length*100)+"%";
+  elFeedback.style.display="none";
+  btnProxima.style.display="none";
+  btnReiniciar.style.display="none";
+  elOpcoes.innerHTML="";
+  q.o.forEach(function(texto,i){
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className="opcao";
+    btn.textContent=texto;
+    btn.addEventListener("click",function(){responder(i);});
+    elOpcoes.appendChild(btn);
+  });
+}
+function responder(i){
+  const q=perguntas[atual];
+  elFeedback.style.display="block";
+  if(i===q.c){
+    pontos++;
+    elFeedback.style.background="#d3f9d8";
+    elFeedback.textContent="✅ Acertou! "+q.e;
+  }else{
+    elFeedback.style.background="#ffe3e3";
+    elFeedback.textContent="💡 Olha só: "+q.e;
+  }
+  elOpcoes.innerHTML="";
+  btnProxima.textContent=atual===perguntas.length-1?"Ver resultado":"Próxima pergunta";
+  btnProxima.style.display="block";
+}
+btnProxima.addEventListener("click",function(){
+  atual++;
+  if(atual<perguntas.length){mostrarPergunta();}
+  else{
+    elBarra.style.width="100%";
+    elContador.textContent="Fim do quiz";
+    elPergunta.textContent="Você fez "+pontos+" de "+perguntas.length+" pontos!";
+    elOpcoes.innerHTML="<p>Se alguma situação do quiz está acontecendo com você, conversa com um adulto de confiança. Você não precisa resolver sozinho.</p>";
+    elFeedback.style.display="none";
+    btnProxima.style.display="none";
+    btnReiniciar.style.display="block";
+  }
 });
-
-mostrarPergunta();
+btnReiniciar.addEventListener("click",function(){
+  elPergunta.textContent="";
+  elContador.textContent="";
+  elOpcoes.innerHTML="";
+  elBarra.style.width="0%";
+  btnReiniciar.style.display="none";
+});
 </script>
 <script>
 function mostrarFato(id){
